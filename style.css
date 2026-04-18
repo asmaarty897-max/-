@@ -1,0 +1,531 @@
+﻿:root {
+    color-scheme: dark;
+    font-family: "Tajawal", "Segoe UI", Arial, sans-serif;
+    background-color: #030517;
+    color: #eef4ff;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: url('الخلفية.jpg') center/cover fixed;
+    background-attachment: fixed;
+    position: relative;
+}
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 8, 30, 0.25);
+    pointer-events: none;
+    z-index: -1;
+}
+img {
+    max-width: 100%;
+    display: block;
+}
+button,
+input {
+    font: inherit;
+}
+.hidden {
+    display: none !important;
+}
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(2, 8, 30, 0.92);
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+.login-card {
+    width: min(520px, 100%);
+    background: rgba(11, 19, 58, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.33);
+}
+.login-card h2 {
+    margin: 0 0 12px;
+    font-size: 2rem;
+    letter-spacing: 0.02em;
+}
+.login-card p {
+    margin: 0 0 20px;
+    line-height: 1.75;
+    color: #dbe2ff;
+}
+.login-card label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #c8d2ff;
+}
+.login-card input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    color: #eef4ff;
+}
+.login-card button {
+    width: 100%;
+    padding: 14px 18px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #7c5acf, #4f8ff7);
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.login-card button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 32px rgba(79, 143, 247, 0.24);
+}
+.login-note,
+.error-message {
+    margin: 10px 0 0;
+    color: #adb9ff;
+    font-size: 0.95rem;
+}
+.error-message {
+    color: #ffb5c2;
+}
+.hero {
+    position: relative;
+    padding: 56px 24px 36px;
+    text-align: center;
+    overflow: hidden;
+}
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(124, 90, 207, 0.18), transparent 22%);
+    pointer-events: none;
+}
+.hero > div {
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+    margin: 0 auto;
+}
+.eyebrow {
+    margin: 0 0 12px;
+    color: #9cc7ff;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.hero h1 {
+    margin: 0;
+    font-size: clamp(2.6rem, 4vw, 4.8rem);
+    line-height: 1.02;
+    letter-spacing: 0.03em;
+    color: #ffffff;
+}
+.hero p {
+    max-width: 760px;
+    margin: 18px auto 0;
+    color: #d9e3ff;
+    line-height: 1.8;
+}
+.page-content {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    padding: 24px;
+}
+.intro-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) 1fr;
+    gap: 28px;
+    align-items: start;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    padding: 28px;
+    margin-bottom: 32px;
+    backdrop-filter: blur(14px);
+}
+.intro-card h2 {
+    margin-top: 0;
+    font-size: 2.1rem;
+    color: #f8fbff;
+}
+.intro-card p {
+    margin: 18px 0 0;
+    line-height: 1.85;
+    color: #dbe2ff;
+}
+.intro-card img {
+    width: 100%;
+    border-radius: 28px;
+    object-fit: cover;
+    aspect-ratio: 4 / 3;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.section-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.section-header h2 {
+    margin: 0;
+    font-size: 2rem;
+    color: #fff;
+}
+.section-header p {
+    margin: 10px auto 0;
+    max-width: 760px;
+    color: #b8c5ff;
+    line-height: 1.7;
+}
+.bubble-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 18px;
+    margin-bottom: 32px;
+    justify-items: center;
+}
+.bubble {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 18px 42px rgba(3, 8, 25, 0.18);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, filter 0.28s ease;
+    margin: 0 auto;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0));
+}
+.bubble::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15), transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+}
+.bubble img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+.bubble-label {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+    z-index: 2;
+}
+.bubble:hover,
+.bubble:focus-visible {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 20px 46px rgba(3, 8, 25, 0.24);
+    filter: brightness(1.02);
+}
+.bubble:focus-visible {
+    outline: 3px solid rgba(255, 255, 255, 0.22);
+    outline-offset: 6px;
+}
+.details-card {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+    padding: 28px;
+    min-height: 360px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+}
+.details-image {
+    min-height: 320px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0));
+    display: grid;
+    place-items: center;
+}
+.details-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.details-text h2 {
+    margin-top: 0;
+    font-size: 2rem;
+    color: #fff;
+}
+.details-text p {
+    margin-top: 18px;
+    line-height: 1.85;
+    color: #d5ddff;
+}
+.questions-section {
+    margin: 40px 0;
+}
+.questions-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 32px;
+    color: #fff;
+}
+.questions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+}
+.question-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    backdrop-filter: blur(14px);
+    overflow: hidden;
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+.question-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 42px rgba(3, 8, 25, 0.18);
+}
+.question-header {
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    background: linear-gradient(135deg, rgba(124, 90, 207, 0.1), rgba(79, 143, 247, 0.1));
+    transition: background 0.28s ease;
+}
+.question-header:hover {
+    background: linear-gradient(135deg, rgba(124, 90, 207, 0.15), rgba(79, 143, 247, 0.15));
+}
+.question-header.active {
+    background: linear-gradient(135deg, rgba(124, 90, 207, 0.2), rgba(79, 143, 247, 0.2));
+}
+.question-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    flex: 1;
+}
+.search-icon {
+    font-size: 1.4rem;
+    margin-right: 12px;
+    transition: transform 0.28s ease;
+}
+.question-header.active .search-icon {
+    transform: rotate(180deg);
+}
+.question-answer {
+    padding: 24px;
+    color: #d9e3ff;
+    line-height: 1.85;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.question-answer p {
+    margin: 14px 0;
+}
+.question-answer ul {
+    margin: 14px 0 14px 24px;
+    padding: 0;
+    list-style: none;
+}
+.question-answer li {
+    margin: 8px 0;
+    padding-right: 12px;
+}
+.question-answer li:before {
+    content: '✓ ';
+    color: #7c5acf;
+    font-weight: 700;
+    margin-right: 8px;
+}
+footer {
+    text-align: center;
+    padding: 24px 20px;
+    color: #9fb3ff;
+    font-size: 0.95rem;
+}
+.video-section {
+    padding: 40px 24px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.video-section h2 {
+    font-size: 2.2rem;
+    color: #fff;
+    margin-bottom: 32px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+}
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 20px;
+}
+.exoplanets-section {
+    padding: 40px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.exoplanets-section h2 {
+    font-size: 2.2rem;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.exoplanets-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+    margin-bottom: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 32px;
+    backdrop-filter: blur(14px);
+}
+.exoplanets-text p {
+    margin: 16px 0;
+    line-height: 1.8;
+    color: #dbe2ff;
+}
+.exoplanets-main-image {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+.exoplanets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+}
+.exoplanet-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    backdrop-filter: blur(14px);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+.exoplanet-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 42px rgba(3, 8, 25, 0.18);
+}
+.exoplanet-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+.exoplanet-card h3 {
+    font-size: 1.3rem;
+    color: #fff;
+    margin-bottom: 12px;
+}
+.exoplanet-card p {
+    color: #dbe2ff;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+.exoplanets-conclusion {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 32px;
+    backdrop-filter: blur(14px);
+    text-align: center;
+}
+.exoplanets-conclusion p {
+    margin: 16px 0;
+    line-height: 1.8;
+    color: #dbe2ff;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+@media (max-width: 900px) {
+    .intro-card,
+    .details-card {
+        grid-template-columns: 1fr;
+    }
+    .questions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 640px) {
+    .hero {
+        padding: 40px 18px 30px;
+    }
+    .page-content {
+        padding: 16px;
+    }
+    .bubble {
+        width: 120px;
+        height: 120px;
+    }
+    .bubble-label {
+        font-size: 0.9rem;
+    }
+    .video-section {
+        padding: 32px 16px;
+    }
+    .video-section h2 {
+        font-size: 1.8rem;
+    }
+    .exoplanets-section {
+        padding: 32px 16px;
+    }
+    .exoplanets-section h2 {
+        font-size: 1.8rem;
+    }
+    .exoplanets-intro {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .exoplanets-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .exoplanet-card img {
+        height: 150px;
+    }
+}

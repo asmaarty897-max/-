@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رحلة داخل مجرتي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="overlay" id="loginOverlay">
+        <div class="login-card">
+            <h2>تسجيل الدخول</h2>
+            <p>أدخل اسم المستخدم وكلمة المرور للمتابعة في رحلة داخل مجرتي</p>
+            <form id="loginForm">
+                <label for="username">اسم المستخدم</label>
+                <input type="text" id="username" placeholder="أدخل اسم المستخدم" required>
+                <label for="password">كلمة المرور</label>
+                <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+                <button type="submit">دخول</button>
+                <p class="login-note">يمكنك استخدام أي اسم مستخدم وكلمة مرور صحيحة غير فارغة.</p>
+                <p class="error-message" id="loginError"></p>
+            </form>
+        </div>
+    </div>
+
+    <header class="hero">
+        <div>
+            <p class="eyebrow">🌠 بداية المغامرة</p>
+            <h1>رحلة داخل مجرتي</h1>
+            <p>اكتشف الكواكب والمجرة بشكل تفاعلي مع تفاصيل وصور لكل جسم سماوي.</p>
+        </div>
+    </header>
+
+    <main class="page-content hidden" id="mainContent">
+        <section class="questions-section">
+            <h2>استكشف المعرفة الفلكية</h2>
+            <div class="questions-grid">
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <span class="question-text">ما هو الكوكب؟</span>
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <div class="question-answer hidden">
+                        <p>الكوكب هو جسم سماوي كبير يدور حول نجم مثل الشمس، ويكون له شكل شبه كروي بسبب جاذبيته، ولا يصدر ضوءًا من نفسه بل يعكس ضوء النجم الذي يدور حوله.</p>
+                        <p>ويتكوّن الكوكب عادةً من الصخور (مثل الأرض) أو من الغازات (مثل المشتري)، وقد يكون له أقمار تدور حوله.</p>
+                        <p><strong>ولكي يُسمى الجسم كوكبًا، يجب أن تتوفر فيه ثلاث شروط أساسية:</strong></p>
+                        <ul>
+                            <li>أن يدور حول نجم.</li>
+                            <li>أن يكون كتلته كبيرة بما يكفي ليأخذ شكلًا كرويًا.</li>
+                            <li>أن يكون قد نظّف مداره من الأجسام الأخرى الصغيرة.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <span class="question-text">هل يوجد كواكب أخرى لا نعرفها؟</span>
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <div class="question-answer hidden">
+                        <p>نعم، يوجد كواكب أخرى كثيرة لا نعرفها حتى الآن، بل إن العلماء يؤكدون أن ما تم اكتشافه حتى الآن يُعد جزءًا صغيرًا جدًا مقارنة بما هو موجود فعليًا في الكون. فمجرة درب التبانة وحدها تحتوي على مليارات النجوم، ومن المحتمل أن يكون حول كل نجم مجموعة من الكواكب، مثلما تدور الكواكب حول الشمس في مجموعتنا الشمسية.</p>
+                        <p>وقد تمكن العلماء بالفعل من اكتشاف آلاف الكواكب التي تُعرف باسم الكواكب الخارجية، وهي كواكب تدور حول نجوم أخرى غير الشمس، لكن هذه الاكتشافات تظل محدودة بسبب صعوبة رصد هذه الكواكب لبُعدها الشديد وصغر حجمها مقارنة بالنجوم التي تدور حولها.</p>
+                        <p>كما يعتقد العلماء أن هناك احتمالًا كبيرًا لوجود كواكب تشبه كوكب الأرض من حيث الظروف، مثل وجود الماء ودرجة حرارة مناسبة وغلاف جوي، مما قد يجعلها صالحة لوجود الحياة.</p>
+                        <p>وبالتالي، يمكن القول إن الكون ما زال مليئًا بالأسرار، وأن هناك عددًا هائلًا من الكواكب التي لم يتم اكتشافها بعد، وقد تحمل بعض هذه الكواكب ظروفًا مشابهة للأرض، وهو ما يجعل البحث عنها من أهم مجالات الدراسة في علم الفلك.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="intro-card">
+            <div>
+                <h2>مجرة درب التبانة</h2>
+                <p>مجرة درب التبانة هي المجرة التي ينتمي إليها كوكب الأرض، وتُعد واحدة من أكبر المجرات في الكون. تتميز بشكلها الحلزوني الذي يتكوّن من أذرع تدور حول مركزها، وتحتوي على عدد هائل من النجوم يُقدَّر بما بين 100 إلى 400 مليار نجم، من بينها نجم الشمس الذي يدور حول مركز المجرة مع كواكبه، بما في ذلك كوكب الأرض.</p>
+                <p>تقع مجموعتنا الشمسية في أحد أذرع المجرة، بعيدًا عن المركز بحوالي 26 ألف سنة ضوئية، مما يجعلنا في موقع متوسط داخلها. في قلب المجرة يوجد ثقب أسود هائل يُعرف باسم Sagittarius A*، وهو يلعب دورًا مهمًا في تماسك المجرة وحركة النجوم حوله.</p>
+                <p>يُقدَّر عمر مجرة درب التبانة بحوالي 13.6 مليار سنة، أي أنها تشكّلت تقريبًا مع بداية نشأة الكون. وتدور المجرة بأكملها، حيث تستغرق الشمس نحو 225 مليون سنة لإكمال دورة واحدة حول مركزها.</p>
+                <p>وعند النظر إلى السماء في الأماكن المظلمة بعيدًا عن التلوث الضوئي، يمكن رؤية مجرة درب التبانة على شكل شريط أبيض خافت يمتد عبر السماء، وهو ناتج عن تجمع عدد هائل من النجوم المتقاربة.</p>
+            </div>
+            <img src="المجرة.jpg" alt="مجرة درب التبانة">
+        </section>
+
+        <section class="section-header">
+            <h2>اختر كوكب لمعرفة المزيد</h2>
+            <p>انقر على أي كوكب من الكواكب الملونة لتظهر الصورة والمعلومات الكاملة.</p>
+        </section>
+
+        <section class="bubble-grid" id="bubbleGrid"></section>
+
+        <section class="details-card" id="detailsCard">
+            <div class="details-image">
+                <img id="detailImage" src="" alt="">
+            </div>
+            <div class="details-text">
+                <h2 id="detailTitle">مرحبًا بك في الرحلة</h2>
+                <p id="detailDescription">اضغط على أي فقاعة لترى معلومات وصور عن الكوكب أو المجرة.</p>
+            </div>
+        </section>
+    </main>
+
+    <section class="video-section">
+        <h2>فيديو مذهل عن كواكب المجموعة الشمسية</h2>
+        <div class="video-container">
+            <iframe 
+                src="https://www.youtube.com/embed/8_TVVIxib0k" 
+                title="فيديو مذهل عن كواكب المجموعة الشمسية"
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </section>
+
+    <section class="exoplanets-section">
+        <h2>ما هي الكواكب الخارجية؟</h2>
+        <div class="exoplanets-intro">
+            <div class="exoplanets-text">
+                <p>تم اكتشاف العديد من الكواكب حديثًا، وتُعرف هذه الكواكب باسم "الكواكب الخارجية" (Exoplanets)، أي التي تدور حول نجوم خارج مجموعتنا الشمسية. ويستمر العلماء في اكتشاف كواكب جديدة باستخدام تلسكوبات متطورة، مما يعني أن القائمة تتجدد باستمرار.</p>
+                <p>من أشهر الكواكب التي تم اكتشافها في السنوات الأخيرة:</p>
+            </div>
+            <img src="الكواكب الخاجية.png" alt="الكواكب الخارجية" class="exoplanets-main-image">
+        </div>
+
+        <div class="exoplanets-grid">
+            <div class="exoplanet-card">
+                <img src="كوكب خارجي 1.jpg" alt="Proxima Centauri b">
+                <h3>كوكب Proxima Centauri b</h3>
+                <p>يُعد من أقرب الكواكب إلى الأرض خارج المجموعة الشمسية، ويدور حول نجم قريب، ويهتم به العلماء لأنه قد يكون صالحًا للحياة.</p>
+            </div>
+
+            <div class="exoplanet-card">
+                <img src="كوكب خارجي 2.jpg" alt="TOI 700 d">
+                <h3>كوكب TOI 700 d</h3>
+                <p>كوكب صخري يشبه الأرض إلى حد كبير، ويقع في منطقة يُحتمل وجود مياه سائلة بها.</p>
+            </div>
+
+            <div class="exoplanet-card">
+                <img src="كوكب خارجي 3.jpg" alt="Kepler-452b">
+                <h3>كوكب Kepler-452b</h3>
+                <p>يُسمى أحيانًا "توأم الأرض"، لأنه قريب من الأرض في الحجم ودرجة الحرارة.</p>
+            </div>
+
+            <div class="exoplanet-card">
+                <img src="كوكب خارجي 4.jpg" alt="TRAPPIST-1e">
+                <h3>كوكب TRAPPIST-1e</h3>
+                <p>واحد من مجموعة كواكب تدور حول نجم واحد، وبعضها يقع في منطقة صالحة للحياة.</p>
+            </div>
+        </div>
+
+        <div class="exoplanets-conclusion">
+            <p>يُذكر أن هذه الكواكب تقع خارج مجرتنا الشمسية لكنها داخل مجرة درب التبانة، ويأمل العلماء في المستقبل اكتشاف كواكب أخرى قد تكون مناسبة للحياة مثل كوكب الأرض.</p>
+            <p>وبشكل عام، يتم اكتشاف كواكب جديدة باستمرار، ومع تطور التكنولوجيا، من المتوقع أن يزداد عدد الكواكب المكتشفة بشكل كبير في السنوات القادمة.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 رحلة داخل مجرتي | تصميم تفاعلي لعرض الكواكب والمجرة</p>
+    </footer>
+
+    <script>
+        const astronomyItems = [
+            {
+                id: 'الشمس',
+                title: 'الشمس',
+                image: 'الشمس.jpg',
+                color: '#f3c04f',
+                description: 'تُعد الشمس نجمًا ضخمًا يقع في مركز المجموعة الشمسية، وهي المصدر الرئيسي للضوء والحرارة على كوكب الأرض. تتكوّن الشمس أساسًا من غازات شديدة السخونة، أهمها الهيدروجين والهيليوم، حيث تحدث بداخلها تفاعلات نووية تُنتج طاقة هائلة تصل إلينا في صورة ضوء وحرارة. تبلغ درجة حرارة سطح الشمس حوالي 5500 درجة مئوية، بينما تصل درجة الحرارة في مركزها إلى ملايين الدرجات. تدور الأرض وباقي الكواكب حول الشمس بفعل جاذبيتها القوية، وتستغرق الأرض حوالي 365 يومًا لإكمال دورة واحدة حولها. كما تلعب الشمس دورًا أساسيًا في استمرار الحياة على الأرض، حيث توفر الطاقة اللازمة للنباتات والحيوانات والإنسان. وتُعد الشمس واحدة من مليارات النجوم الموجودة في مجرة درب التبانة، لكنها الأقرب إلى الأرض، ولذلك تبدو لنا أكبر وأكثر سطوعًا من باقي النجوم.',
+            },
+            {
+                id: 'عطارد',
+                title: 'عطارد',
+                image: 'عطارد.jpg',
+                color: '#9fa3a9',
+                description: 'كوكب عطارد هو أقرب كوكب للشمس، ويُعد أصغر كواكب المجموعة الشمسية. لا يمتلك غلافًا جويًا قويًا، لذلك يتعرض لحرارة شديدة جدًا في النهار وبرودة شديدة في الليل. سطحه صخري ومليء بالفوهات الناتجة عن اصطدام النيازك، ويستغرق حوالي 88 يومًا ليكمل دورة واحدة حول الشمس.',
+            },
+            {
+                id: 'الزهرة',
+                title: 'الزهرة',
+                image: 'الزهره.jpg',
+                color: '#edc08b',
+                description: 'كوكب الزهرة هو ثاني كوكب من الشمس، ويُشبه الأرض في الحجم لكنه مختلف تمامًا في الظروف. يتميز بغلاف جوي كثيف جدًا مكوّن من ثاني أكسيد الكربون، مما يجعله أكثر كواكب المجموعة الشمسية حرارة. يدور ببطء شديد حول نفسه، ويستغرق حوالي 225 يومًا ليكمل دورته حول الشمس.',
+            },
+            {
+                id: 'الأرض',
+                title: 'الأرض',
+                image: 'الارض.jpg',
+                color: '#4f8ff7',
+                description: 'الأرض هي الكوكب الثالث من الشمس والمكان الوحيد المعروف بوجود الحياة. يغطي الماء حوالي 71% من سطحه، وهو يملك غلافًا جويًا متوازنًا يوفر الأكسجين والحرارة المناسبة للكائنات الحية.',
+            },
+            {
+                id: 'المريخ',
+                title: 'المريخ',
+                image: 'المريخ.jpg',
+                color: '#d85c4b',
+                description: 'كوكب المريخ هو رابع كوكب من الشمس ويُعرف بالكوكب الأحمر بسبب لون تربته الغني بأكسيد الحديد. يمتلك غلافًا جويًا رقيقًا، ويحتوي على براكين وأودية ضخمة مثل وادي مارينر. يُشبه الأرض في بعض الخصائص، لذلك يدرسه العلماء لاحتمال وجود حياة قديمة عليه.',
+            },
+            {
+                id: 'المشتري',
+                title: 'المشتري',
+                image: 'مشتري.jpg',
+                color: '#e59e56',
+                description: 'كوكب المشتري هو أكبر كواكب المجموعة الشمسية، ويتكوّن بشكل أساسي من الغازات مثل الهيدروجين والهيليوم. يمتلك عاصفة ضخمة مستمرة تُسمى البقعة الحمراء الكبرى، وله عشرات الأقمار. يدور بسرعة كبيرة حول نفسه، حيث يكمل يومه في حوالي 10 ساعات فقط.',
+            },
+            {
+                id: 'زحل',
+                title: 'زحل',
+                image: 'زحل.jpg',
+                color: '#f5d26f',
+                description: 'كوكب زحل هو ثاني أكبر كوكب في المجموعة الشمسية، ويشتهر بحلقاته المميزة التي تتكوّن من الجليد والصخور. يتكوّن أساسًا من الغازات، وله عدد كبير من الأقمار مثل تيتان. يستغرق حوالي 29 سنة ليكمل دورة واحدة حول الشمس.',
+            },
+            {
+                id: 'أورانوس',
+                title: 'أورانوس',
+                image: 'اورانوس.jpg',
+                color: '#72d4d8',
+                description: 'كوكب أورانوس هو كوكب غازي مميز بلونه الأزرق المخضر بسبب غاز الميثان. يتميز بأنه يميل بشكل كبير على جانبه، لذلك يدور بطريقة مختلفة عن باقي الكواكب. درجات حرارته منخفضة جدًا، ويُعتبر من أبرد كواكب المجموعة الشمسية.',
+            },
+            {
+                id: 'نبتون',
+                title: 'نبتون',
+                image: 'نبتون.jpg',
+                color: '#3155a0',
+                description: 'كوكب نبتون هو أبعد كواكب المجموعة الشمسية عن الشمس، ويتميز برياح قوية جدًا قد تكون الأسرع في المجموعة الشمسية. لونه أزرق داكن بسبب الغازات في غلافه الجوي، ويستغرق حوالي 165 سنة ليكمل دورة واحدة حول الشمس.',
+            },
+            {
+                id: 'درب التبانة',
+                title: 'درب التبانة',
+                image: 'المجرة.jpg',
+                color: '#7c5acf',
+                description: 'درب التبانة هي المجرة التي تنتمي إليها المجموعة الشمسية، وهي واحدة من أكبر المجرات في الكون. تتألف من 100 إلى 400 مليار نجم، وتحتوي في مركزها على ثقب أسود هائل باسم Sagittarius A*. يبلغ عمرها حوالي 13.6 مليار سنة، وتستغرق الشمس نحو 225 مليون سنة لإكمال دورة واحدة حول مركزها. يمكن رؤيتها كشريط أبيض خافت في السماء المظلمة بسبب تجمع النجوم الكثيفة.',
+            },
+            {
+                id: 'مجرد درب التبنة',
+                title: 'مجرد درب التبنة',
+                image: 'المجرة.jpg',
+                color: '#a16fff',
+                description: 'مجرد درب التبنة هي فقاعتي الخاصة داخل الموقع، تعرض نفس المعلومات عن مجرة درب التبانة بصورة موجزة وجذابة. إنها تذكير بأن الكون واسع وأن رحلتنا تظل مستمرة في هذه المجرة الحلزونية الضخمة.',
+            }
+        ];
+
+        const bubbleGrid = document.getElementById('bubbleGrid');
+        const detailTitle = document.getElementById('detailTitle');
+        const detailDescription = document.getElementById('detailDescription');
+        const detailImage = document.getElementById('detailImage');
+        const mainContent = document.getElementById('mainContent');
+        const loginOverlay = document.getElementById('loginOverlay');
+        const loginForm = document.getElementById('loginForm');
+        const loginError = document.getElementById('loginError');
+
+        function renderBubbles() {
+            astronomyItems.forEach(item => {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                bubble.setAttribute('aria-label', `عرض معلومات ${item.title}`);
+                bubble.setAttribute('data-color', item.color);
+                bubble.addEventListener('click', () => showDetails(item));
+
+                const img = document.createElement('img');
+                img.src = item.image;
+                img.alt = item.title;
+                img.style.filter = `hue-rotate(0deg) brightness(0.95) saturate(1.1)`;
+                bubble.appendChild(img);
+
+                const label = document.createElement('span');
+                label.className = 'bubble-label';
+                label.textContent = item.id;
+                bubble.appendChild(label);
+
+                bubbleGrid.appendChild(bubble);
+            });
+        }
+
+        function showDetails(item) {
+            detailTitle.textContent = item.title;
+            detailDescription.textContent = item.description;
+            detailImage.src = item.image;
+            detailImage.alt = item.title;
+        }
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            if (!username || !password) {
+                loginError.textContent = 'الرجاء إدخال اسم مستخدم وكلمة مرور صالحين.';
+                return;
+            }
+
+            loginOverlay.classList.add('hidden');
+            mainContent.classList.remove('hidden');
+            showDetails(astronomyItems[0]);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderBubbles();
+        });
+
+        function toggleAnswer(headerElement) {
+            const answerElement = headerElement.nextElementSibling;
+            answerElement.classList.toggle('hidden');
+            headerElement.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
